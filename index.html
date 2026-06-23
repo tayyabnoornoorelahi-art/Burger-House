@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Burger Week</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      background-color: #ffffff;
+    }
+
+    /* ----- HERO ----- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      background-image: url('./Rectangle.png');
+      background-size: cover;
+      background-position: center;
+      padding: 30px 60px;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      height: 42px;
+      width: auto;
+    }
+    .nav-right-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 15px;
+    }
+    .delivery-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .delivery-logo {
+      height: 20px;
+      width: auto;
+    }
+    .delivery-text {
+      color: #242223;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .nav-items ul {
+      display: flex;
+      list-style: none;
+      gap: 35px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav-items a {
+      text-decoration: none;
+      color: #242223;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: opacity 0.2s ease;
+    }
+    .nav-items a:hover { opacity: 0.7; }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      flex-grow: 1;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-bottom: 60px;
+    }
+    .tagline {
+      border: 2px dashed #242223;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #242223;
+      letter-spacing: 0.5px;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+    }
+    .title-burger {
+      font-family: 'Alfa Slab One', cursive;
+      font-size: 100px;
+      color: #242223;
+      line-height: 0.9;
+      text-shadow: 3px 3px 0px #fff;
+      text-transform: uppercase;
+    }
+    .title-week {
+      font-family: 'Alfa Slab One', cursive;
+      font-size: 52px;
+      color: #242223;
+      line-height: 1;
+      text-shadow: 2px 2px 0px #fff;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+    .hero-right {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .meal-graphic {
+      max-width: 110%;
+      height: auto;
+      object-fit: contain;
+      transform: translateX(30px);
+    }
+
+    /* ----- PROMO GRID ----- */
+    .content-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 90px;
+    }
+    .promo-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #ffffff;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 240px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .promo-card.large-tile {
+      background-color: #3d2514;
+      background-image: linear-gradient(to right, rgba(0,0,0,0.4) 30%, transparent), url('./promo-bg-large.jpg');
+      min-height: 510px;
+    }
+    .promo-stack-right {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .promo-card.small-tile-top {
+      background-color: #242223;
+      background-image: linear-gradient(to right, rgba(0,0,0,0.5) 40%, transparent), url('./promo-bg-top.jpg');
+      flex: 1;
+    }
+    .promo-card.small-tile-bottom {
+      background-color: #1c1c1c;
+      background-image: linear-gradient(to right, rgba(0,0,0,0.5) 40%, transparent), url('./promo-bg-bottom.jpg');
+      flex: 1;
+    }
+    .promo-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .promo-title {
+      font-family: 'Alfa Slab One', cursive;
+      font-size: 28px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      max-width: 60%;
+    }
+    .large-tile .promo-title {
+      font-size: 40px;
+      max-width: 70%;
+    }
+
+    /* ----- CATALOG ----- */
+    .section-header {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 60px auto;
+    }
+    .section-badge {
+      background-color: #f7ca44;
+      color: #242223;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 1px;
+      padding: 6px 16px;
+      display: inline-block;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-family: 'Alfa Slab One', cursive;
+      font-size: 44px;
+      color: #242223;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+    .section-description {
+      font-size: 15px;
+      color: #6a6a6a;
+      line-height: 1.7;
+      font-weight: 500;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+    }
+    .product-image-container {
+      position: relative;
+      margin-bottom: 25px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .product-img {
+      max-width: 85%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 15px rgba(0,0,0,0.12));
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover .product-img {
+      transform: translateY(-8px) scale(1.02);
+    }
+    .product-name {
+      font-family: 'Alfa Slab One', cursive;
+      font-size: 22px;
+      color: #242223;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .product-desc {
+      font-size: 14px;
+      color: #7a7a7a;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      max-width: 85%;
+      font-weight: 500;
+    }
+    .btn-order {
+      background-color: #df2121;
+      color: #ffffff;
+      border: none;
+      font-family: 'Alfa Slab One', cursive;
+      font-size: 16px;
+      padding: 14px 32px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(223, 33, 33, 0.25);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-order:hover {
+      background-color: #be1919;
+      transform: translateY(-2px);
+    }
+
+    /* ----- EVENTS ----- */
+    .events-section {
+      padding: 80px 20px;
+      background: #fff;
+    }
+    .events-container {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 50px;
+      background: #fff;
+      padding: 35px;
+      box-shadow: 0 15px 35px rgba(0,0,0,.12);
+    }
+    .events-text small {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .events-text h2 {
+      font-family: 'Alfa Slab One', cursive;
+      font-size: 45px;
+      color: #3d2514;
+      margin: 8px 0 20px;
+      text-transform: uppercase;
+    }
+    .events-text p {
+      color: #777;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+    .slider-dots {
+      display: flex;
+      gap: 10px;
+      margin-top: 40px;
+    }
+    .slider-dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #d6d6d6;
+    }
+    .slider-dots span.active {
+      background: #f7ca44;
+    }
+    .events-image img {
+      width: 100%;
+      display: block;
+      border-radius: 6px;
+    }
+
+    /* ----- BOOK TABLE ----- */
+    .book-section {
+      position: relative;
+      padding: 90px 20px;
+      background: #f8f8f8;
+      overflow: hidden;
+    }
+    .book-container {
+      max-width: 1100px;
+      margin: auto;
+      text-align: center;
+    }
+    .book-subtitle {
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #444;
+      letter-spacing: 2px;
+    }
+    .book-title {
+      font-family: 'Alfa Slab One', cursive;
+      font-size: 52px;
+      color: #3d2514;
+      margin: 10px 0 50px;
+      text-transform: uppercase;
+    }
+    .booking-form {
+      max-width: 760px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .booking-form input {
+      height: 58px;
+      border: 2px solid #ddd;
+      padding: 0 18px;
+      font-size: 15px;
+      outline: none;
+      border-radius: 5px;
+    }
+    .booking-form button {
+      height: 58px;
+      background: #df1f1f;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-family: 'Alfa Slab One', cursive;
+      font-size: 18px;
+      cursor: pointer;
+      transition: .3s;
+    }
+    .booking-form button:hover {
+      background: #b61818;
+    }
+    .book-burger {
+      position: absolute;
+      left: -35px;
+      top: 20px;
+      width: 140px;
+    }
+    .book-bottle {
+      position: absolute;
+      left: 60px;
+      top: 180px;
+      width: 130px;
+    }
+    .book-plate {
+      position: absolute;
+      right: -40px;
+      top: 120px;
+      width: 230px;
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      background: url("./footer.png") center/cover;
+      position: relative;
+      color: #fff;
+      margin-top: 80px;
+    }
+    .footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+    }
+    .footer-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: auto;
+      padding: 70px 40px;
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .footer-left {
+      flex: 1;
+      min-width: 300px;
+    }
+    .footer-logo {
+      font-family: 'Alfa Slab One', cursive;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+    .footer-left p {
+      line-height: 1.8;
+      color: #ddd;
+    }
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+    .footer-item {
+      font-size: 17px;
+    }
+    .social {
+      margin-top: 25px;
+    }
+    .social a {
+      display: inline-flex;
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      color: #000;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      margin-right: 10px;
+      font-weight: bold;
+    }
+    .copyright {
+      position: relative;
+      z-index: 2;
+      padding: 20px 40px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      text-align: center;
+      color: #ddd;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero { padding: 25px 30px; }
+      .title-burger { font-size: 75px; }
+      .title-week { font-size: 42px; }
+    }
+    @media (max-width: 992px) {
+      .promo-grid { grid-template-columns: 1fr; }
+      .promo-card.large-tile { min-height: 340px; }
+      .product-grid { grid-template-columns: 1fr; gap: 60px; }
+      .section-title { font-size: 34px; }
+      .events-container { grid-template-columns: 1fr; }
+      .events-text { order: 2; }
+      .events-image { order: 1; }
+      .events-text h2 { font-size: 34px; }
+    }
+    @media (max-width: 768px) {
+      .hero-content { grid-template-columns: 1fr; text-align: center; }
+      .hero-left { align-items: center; padding-bottom: 20px; margin-top: 20px; }
+      .meal-graphic { max-width: 90%; transform: translateX(0); }
+      nav { flex-direction: column; align-items: center; gap: 20px; }
+      .nav-right-container { align-items: center; }
+      .booking-form { grid-template-columns: 1fr; }
+      .book-title { font-size: 36px; }
+      .book-burger, .book-bottle, .book-plate { display: none; }
+      .footer-container { flex-direction: column; text-align: center; }
+      .promo-title { max-width: 100%; }
+      .large-tile .promo-title { max-width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .hero { padding: 15px; }
+      .title-burger { font-size: 52px; }
+      .title-week { font-size: 30px; }
+      .nav-items ul { gap: 15px; }
+      .nav-items a { font-size: 15px; }
+      .delivery-text { font-size: 12px; }
+      .promo-card { padding: 24px; min-height: 180px; }
+      .promo-card.large-tile { min-height: 260px; }
+      .promo-title { font-size: 22px; }
+      .large-tile .promo-title { font-size: 28px; }
+      .section-title { font-size: 28px; }
+      .product-name { font-size: 18px; }
+      .btn-order { padding: 10px 20px; font-size: 14px; }
+      .events-text h2 { font-size: 28px; }
+      .book-title { font-size: 28px; }
+      .footer-container { padding: 40px 20px; }
+      .copyright { padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <nav>
+      <div class="brand"><img src="./logo.png" alt="Burger Icon"></div>
+      <div class="nav-right-container">
+        <div class="delivery-info">
+          <img class="delivery-logo" src="./delivery.png" alt="Delivery Scooter">
+          <p class="delivery-text">Express Delivery +1 234 567 890</p>
+        </div>
+        <div class="nav-items">
+          <ul>
+            <li><a href="#">HOME</a></li>
+            <li><a href="#">MENU</a></li>
+            <li><a href="#">OUR STORY</a></li>
+            <li><a href="#">CONTACT US</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="tagline">It is a good time for the great taste of burgers</div>
+        <h1 class="title-burger">Burger</h1>
+        <h2 class="title-week">Week</h2>
+      </div>
+      <div class="hero-right">
+        <img class="meal-graphic" src="./hero-img.png" alt="Delicious Burger Combo">
+      </div>
+    </div>
+  </div>
+
+  <div class="content-container">
+    <section class="promo-grid">
+      <div class="promo-card large-tile">
+        <span class="promo-tag">Try It Today</span>
+        <h3 class="promo-title">Most Popular Burger</h3>
+      </div>
+      <div class="promo-stack-right">
+        <div class="promo-card small-tile-top">
+          <span class="promo-tag">Try It Today</span>
+          <h3 class="promo-title">More Fun<br>More Taste</h3>
+        </div>
+        <div class="promo-card small-tile-bottom">
+          <span class="promo-tag">Try It Today</span>
+          <h3 class="promo-title">Fresh & Chili</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog">
+      <div class="section-header">
+        <span class="section-badge">Always Tasty Burger</span>
+        <h2 class="section-title">Choose & Enjoy</h2>
+        <p class="section-description">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.
+        </p>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-image-container"><img class="product-img" src="./burger2 (1).png" alt="Classic Beef Burger"></div>
+          <h4 class="product-name">Lorem Ipsum Dolor</h4>
+          <p class="product-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+        <div class="product-card">
+          <div class="product-image-container"><img class="product-img" src="./burger2 (2).png" alt="Special Cheese Burger"></div>
+          <h4 class="product-name">Lorem Ipsum Dolor</h4>
+          <p class="product-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+        <div class="product-card">
+          <div class="product-image-container"><img class="product-img" src="./burger2 (1).png" alt="Bacon Crispy Burger"></div>
+          <h4 class="product-name">Lorem Ipsum Dolor</h4>
+          <p class="product-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do</p>
+          <button class="btn-order">Order Now</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="events-section">
+    <div class="events-container">
+      <div class="events-text">
+        <small>Discover</small>
+        <h2>Upcoming Events</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.</p>
+        <div class="slider-dots">
+          <span class="active"></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="events-image">
+        <img src="./burger chips.png" alt="Burger Event">
+      </div>
+    </div>
+  </section>
+
+  <section class="book-section">
+    <img src="./plate (2).png" class="book-burger" alt="burger decor">
+    <img src="./plate (3).png" class="book-bottle" alt="bottle decor">
+    <img src="./plate (1).png" class="book-plate" alt="plate decor">
+    <div class="book-container">
+      <p class="book-subtitle">Reservation</p>
+      <h2 class="book-title">Book Your Table</h2>
+      <form class="booking-form">
+        <input type="text" placeholder="NAME">
+        <input type="email" placeholder="EMAIL">
+        <input type="date">
+        <input type="time">
+        <input type="number" placeholder="PEOPLE">
+        <button>FIND A TABLE</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <h2 class="footer-logo"><img src="./white log.png" alt="Burger House Logo"></h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida.</p>
+      </div>
+      <div class="footer-right">
+        <div class="footer-item"><i class="fa-solid fa-location-dot"></i> Main Road, Building Name, Country</div>
+        <div class="footer-item">✉ info@companyname.com</div>
+        <div class="social">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Burger House. All Rights Reserved.</div>
+  </footer>
+</body>
+</html>
